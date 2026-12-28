@@ -23,28 +23,6 @@ resource "oci_core_security_list" "n8n_security_list" {
     stateless        = false
   }
   ingress_security_rules {
-    description = "Allow Hermes Agent"
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    tcp_options {
-      max = 8787
-      min = 8787
-    }
-  }
-  ingress_security_rules {
-    description = "Allow n8n"
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    tcp_options {
-      max = 5678
-      min = 5678
-    }
-  }
-  ingress_security_rules {
     protocol    = "1"
     source      = "10.0.0.0/16"
     source_type = "CIDR_BLOCK"
