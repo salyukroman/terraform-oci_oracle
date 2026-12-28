@@ -74,6 +74,15 @@ Expected result:
 
 `No changes. Your infrastructure matches the configuration.`
 
+Safeguards in the code:
+
+- `prevent_destroy` is set on the compute instance, the network resources, and the remote state bucket.
+- `ignore_changes` on the instance image keeps an accidental image change from replacing the boot volume of the live server.
+
+## Network Exposure
+
+The security list has no public ingress rules for application ports. Application services on the server listen on the loopback interface only.
+
 ## Technologies
 
 - Terraform
@@ -177,7 +186,9 @@ Pull requests are checked with GitHub Actions and include:
 - TFLint for Terraform linting
 - `terraform validate` for configuration validation
 - Trivy config scanning for HIGH and CRITICAL misconfigurations
-- Dependabot for automated GitHub Actions dependency updates
+- Dependabot for automated GitHub Actions and Terraform provider updates
+
+The workflow token is limited to read-only repository access, and the Trivy action is pinned to a full commit SHA to reduce supply chain risk.
 
 Local pre-commit hooks run Terraform formatting, TFLint, and validation checks before commits are created.
 
