@@ -6,4 +6,8 @@ resource "oci_objectstorage_bucket" "terraform_state" {
   access_type = "NoPublicAccess"
 
   versioning = "Enabled"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
