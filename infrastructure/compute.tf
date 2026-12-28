@@ -5,6 +5,9 @@
 resource "oci_core_instance" "current_server" {
   lifecycle {
     prevent_destroy = true
+
+    # A changed image OCID could replace the boot volume of the live server.
+    ignore_changes = [source_details[0].source_id]
   }
   async                      = null
   availability_domain        = "pQRw:EU-FRANKFURT-1-AD-2"
